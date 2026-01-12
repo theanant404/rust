@@ -105,7 +105,7 @@ pub fn type_of_print_function() {
     #[derive(Debug)]
     struct Person {
         name: String,
-        age: u32,
+        age: u8,
     }
 
     let person = Person {
