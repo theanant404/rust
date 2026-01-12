@@ -123,11 +123,11 @@ pub fn data_types_examples() {
     println!("Second: {}", tuple.1);
     println!("Third: {}", tuple.2);
     let emp_info: (String, u32, f64) = (String::from("Alice"), 30, 5.7);
-    let employee_name = emp_info.0;
-    let employee_age = emp_info.1;
-    let employee_height = emp_info.2;
+    let employee_name: String = emp_info.0;
+    let employee_age: u32 = emp_info.1;
+    let employee_height: f64 = emp_info.2;
     // destructuring
-    let (employee_name, employee_age, employee_height) = emp_info;
+
     println!(
         "Employee Info: Name: {}, Age: {}, Height: {}",
         employee_name, employee_age, employee_height
