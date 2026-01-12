@@ -1,7 +1,9 @@
 mod data_types;
+mod functions;
 mod print_method;
 fn main() {
     print!("================= BASIC RUST PROGRAMMING =================\n");
     print_method::type_of_print_function();
     data_types::data_types_examples();
+    functions::functions_examples();
 }
