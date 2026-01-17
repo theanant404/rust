@@ -1,3 +1,24 @@
+pub fn basic_ownership_examples_0() {
+    let x: u8 = 5; // x is an integer stored on the stack
+    process_integer(x); // x is copied to the function, ownership is not moved
+    println!("After process_integer, x is still accessible: {}", x); // x is still accessible here
+}
+fn process_integer(num: u8) {
+    println!("Inside process_integer, num: {}", num);
+}
+pub fn basic_ownership_examples_1() {
+    let x: String = String::from("Hello"); // x is a String stored on the heap
+    process_string(x); // ownership of x is moved to the function
+    // println!("After process_string, x is still accessible: {}", x); // x is not accessible here, this will cause a compile-time error
+}
+fn process_string(s: String) {
+    println!("Inside process_string, s: {}", s); // Trying to use s after this function will cause a compile-time error
+}
+pub fn ownership_tests_0() {
+    basic_ownership_examples_0();
+    basic_ownership_examples_1();
+}
+
 pub fn ownership_tests_1() {
     let s1: String = get_string(); // ownership of the returned String is moved to s1
     println!("String from function: s1:{}", s1);
