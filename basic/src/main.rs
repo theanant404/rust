@@ -1,5 +1,6 @@
 mod data_types;
 mod functions;
+mod oprations;
 mod ownership;
 mod print_method;
 mod test;
@@ -11,5 +12,6 @@ fn main() {
     // functions::functions_examples();
     // ownership::ownership_examples();
     // variables::variables_examples();
-    test::ownership_tests_2();
+    // test::ownership_tests_1();
+    functions::function_examples();
 }

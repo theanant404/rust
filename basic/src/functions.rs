@@ -1,554 +1,420 @@
-fn check_number(num: i32) {
-    if num > 0 {
-        println!("Number {} is positive", num);
-    } else if num < 0 {
-        println!("Number {} is negative", num);
-    } else {
-        println!("Number is zero");
+// STRUCT DEFINITIONS
+
+#[derive(Debug)]
+struct Person {
+    name: String,
+    age: u32,
+}
+
+// ALL FUNCTION IMPLEMENTATIONS (OUTSIDE MAIN)
+
+// 1. Basic function
+fn say_hello() {
+    println!("Hello!");
+}
+
+// 2. Function with parameters
+fn greet(name: &str) {
+    println!("Hello, {}!", name);
+}
+
+fn add_numbers(a: i32, b: i32) {
+    println!("{} + {} = {}", a, b, a + b);
+}
+
+// 3. Multiple parameters
+fn describe_person(name: &str, age: u32, is_student: bool) {
+    println!("{} is {} years old. Student: {}", name, age, is_student);
+}
+
+// 4. Return value
+fn add(a: i32, b: i32) -> i32 {
+    a + b
+}
+
+fn multiply(a: i32, b: i32) -> i32 {
+    a * b
+}
+
+// 5. Implicit return (no semicolon)
+fn get_number() -> i32 {
+    42
+}
+
+fn compute_square(x: i32) -> i32 {
+    x * x
+}
+
+// 6. Return tuple
+fn get_tuple() -> (i32, String, f64) {
+    (42, String::from("hello"), 3.14)
+}
+
+fn find_min_max(numbers: Vec<i32>) -> (i32, i32) {
+    let mut min = numbers[0];
+    let mut max = numbers[0];
+    for &num in &numbers {
+        if num < min {
+            min = num;
+        }
+        if num > max {
+            max = num;
+        }
+    }
+    (min, max)
+}
+
+// 7. Return struct
+fn create_person(name: &str, age: u32) -> Person {
+    Person {
+        name: String::from(name),
+        age,
     }
 }
 
+// 8. Return Option
+fn find_user(name: &str) -> Option<String> {
+    match name {
+        "Alice" | "Bob" | "Charlie" => Some(String::from(name)),
+        _ => None,
+    }
+}
+
+// 9. Return Result
+fn divide(a: f64, b: f64) -> Result<f64, String> {
+    if b == 0.0 {
+        Err(String::from("Cannot divide by zero"))
+    } else {
+        Ok(a / b)
+    }
+}
+
+// 10. Recursive function
+fn factorial(n: u32) -> u32 {
+    if n == 0 || n == 1 {
+        1
+    } else {
+        n * factorial(n - 1)
+    }
+}
+
+fn fibonacci(n: u32) -> u32 {
+    if n <= 1 {
+        n
+    } else {
+        fibonacci(n - 1) + fibonacci(n - 2)
+    }
+}
+
+// 11. Mutable parameters
+fn sort_vector(vec: &mut Vec<i32>) {
+    vec.sort();
+}
+
+// 12. References
+fn print_string_length(s: &String) {
+    println!("String length: {}", s.len());
+}
+
+fn print_value(v: &i32) {
+    println!("Value: {}", v);
+}
+
+// 13. Mutable references
+fn modify_string(s: &mut String) {
+    s.push_str(" world");
+}
+
+// 14. Taking ownership
+fn take_ownership(s: String) {
+    println!("Took ownership: {}", s);
+}
+
+fn take_ownership_vec(v: Vec<i32>) {
+    println!("Took ownership of vec: {:?}", v);
+}
+
+// 15. Generic functions
+fn find_largest<T: std::cmp::PartialOrd + Copy>(list: &[T]) -> T {
+    let mut largest = list[0];
+    for &item in list {
+        if item > largest {
+            largest = item;
+        }
+    }
+    largest
+}
+
+// 16. Trait bounds
+fn sum_all<T: std::iter::Sum + Copy>(values: &[T]) -> T
+where
+    T: Default,
+{
+    values.iter().copied().sum()
+}
+
+// 17. Higher-order functions
+fn apply_operation(numbers: &[i32], operation: fn(i32) -> i32) -> Vec<i32> {
+    numbers.iter().map(|&x| operation(x)).collect()
+}
+
+// 18. Function returning closure
+fn create_adder(x: i32) -> impl Fn(i32) -> i32 {
+    move |y| x + y
+}
+
+// 19. Pattern matching
+fn process_number(n: i32) -> String {
+    match n {
+        5 => String::from("It's five!"),
+        10 => String::from("It's ten!"),
+        _ => String::from("It's something else"),
+    }
+}
+
+// 20. Conditional logic
 fn check_age(age: u32) {
     if age >= 18 {
-        println!("Age {}: Adult", age);
+        println!("{} years old: Adult", age);
     } else if age >= 13 {
-        println!("Age {}: Teenager", age);
+        println!("{} years old: Teenager", age);
     } else {
-        println!("Age {}: Child", age);
+        println!("{} years old: Child", age);
     }
 }
 
-fn get_grade(score: u32) -> &'static str {
-    if score >= 90 {
-        "A"
-    } else if score >= 80 {
-        "B"
-    } else if score >= 70 {
-        "C"
-    } else if score >= 60 {
-        "D"
-    } else {
-        "F"
+// 21. Early return with Result
+fn validate_email(email: &str) -> Result<String, String> {
+    if !email.contains('@') {
+        return Err(String::from("Missing '@' symbol"));
+    }
+    if !email.contains('.') {
+        return Err(String::from("Missing domain extension"));
+    }
+    Ok(String::from("Email is valid"))
+}
+
+// 22. Variable arguments using slice
+fn sum_slice(numbers: &[i32]) -> i32 {
+    let mut sum = 0;
+    for &num in numbers {
+        sum += num;
+    }
+    sum
+}
+
+// 23. Lifetime parameters
+fn longest<'a>(s1: &'a str, s2: &'a str) -> &'a str {
+    if s1.len() > s2.len() { s1 } else { s2 }
+}
+
+// 24. Pure function
+fn pure_add(a: i32, b: i32) -> i32 {
+    a + b
+}
+
+// 25. Side effects
+fn print_with_side_effect(n: i32) {
+    for i in 1..=n {
+        println!("Iteration {}", i);
     }
 }
 
-fn describe_value(num: i32) -> String {
-    if num % 2 == 0 {
-        String::from("Even")
-    } else {
-        String::from("Odd")
-    }
-}
+// MAIN FUNCTION (ONLY FUNCTION CALLS)
 
-fn match_number(num: i32) {
-    match num {
-        0 => println!("Zero"),
-        1 => println!("One"),
-        2 => println!("Two"),
-        3 => println!("Three"),
-        _ => println!("Other number: {}", num),
-    }
-}
+pub fn function_examples() {
+    println!("=== ALL KINDS OF FUNCTIONS IN RUST ===\n");
 
-fn match_color(color: &str) {
-    match color {
-        "red" => println!("Color: Red 🔴"),
-        "green" => println!("Color: Green 🟢"),
-        "blue" => println!("Color: Blue 🔵"),
-        _ => println!("Unknown color: {}", color),
-    }
-}
+    // 1. BASIC FUNCTION
+    println!("--- 1. Basic Function ---");
+    say_hello();
 
-fn get_day_name(day: u32) -> String {
-    match day {
-        1 => String::from("Monday"),
-        2 => String::from("Tuesday"),
-        3 => String::from("Wednesday"),
-        4 => String::from("Thursday"),
-        5 => String::from("Friday"),
-        6 => String::from("Saturday"),
-        7 => String::from("Sunday"),
-        _ => String::from("Invalid day"),
-    }
-}
+    // 2. FUNCTION WITH PARAMETERS
+    println!("\n--- 2. Function with Parameters ---");
+    greet("Alice");
+    add_numbers(5, 3);
 
-fn match_range(num: i32) {
-    match num {
-        0..=10 => println!("{} is between 0-10", num),
-        11..=20 => println!("{} is between 11-20", num),
-        21..=30 => println!("{} is between 21-30", num),
-        _ => println!("{} is outside ranges", num),
-    }
-}
+    // 3. FUNCTION WITH MULTIPLE PARAMETERS
+    println!("\n--- 3. Function with Multiple Parameters ---");
+    describe_person("Bob", 25, true);
 
-fn check_option(value: Option<i32>) {
-    match value {
-        Some(num) => println!("Found value: {}", num),
-        None => println!("No value found"),
-    }
-}
+    // 4. FUNCTION WITH RETURN VALUE
+    println!("\n--- 4. Function with Return Value ---");
+    let sum = add(10, 20);
+    println!("Sum: {}", sum);
 
-fn process_result(result: Result<i32, String>) {
-    match result {
-        Ok(num) => println!("Success: {}", num),
+    let product = multiply(5, 4);
+    println!("Product: {}", product);
+
+    // 5. FUNCTION WITH IMPLICIT RETURN
+    println!("\n--- 5. Function with Implicit Return (no semicolon) ---");
+    let result = get_number();
+    println!("Got number: {}", result);
+
+    let computed = compute_square(5);
+    println!("Square of 5: {}", computed);
+
+    // 6. FUNCTION RETURNING TUPLE
+    println!("\n--- 6. Function Returning Tuple ---");
+    let (first, second, third) = get_tuple();
+    println!("Tuple values: {}, {}, {}", first, second, third);
+
+    let (min_val, max_val) = find_min_max(vec![5, 2, 8, 1, 9]);
+    println!("Min: {}, Max: {}", min_val, max_val);
+
+    // 7. FUNCTION RETURNING MULTIPLE VALUES
+    println!("\n--- 7. Function Returning Struct ---");
+    let person = create_person("Charlie", 30);
+    println!("Created: {} (age: {})", person.name, person.age);
+
+    // 8. FUNCTION WITH OPTION RETURN TYPE
+    println!("\n--- 8. Function Returning Option ---");
+    match find_user("Alice") {
+        Some(user) => println!("Found user: {}", user),
+        None => println!("User not found"),
+    }
+
+    match find_user("Unknown") {
+        Some(user) => println!("Found user: {}", user),
+        None => println!("User not found"),
+    }
+
+    // 9. FUNCTION WITH RESULT RETURN TYPE
+    println!("\n--- 9. Function Returning Result ---");
+    match divide(10.0, 2.0) {
+        Ok(result) => println!("Division result: {}", result),
         Err(e) => println!("Error: {}", e),
     }
-}
 
-fn check_boolean(condition: bool) {
-    if condition {
-        println!("Condition is true");
-    } else {
-        println!("Condition is false");
+    match divide(10.0, 0.0) {
+        Ok(result) => println!("Division result: {}", result),
+        Err(e) => println!("Error: {}", e),
     }
-}
 
-fn check_multiple_conditions(a: i32, b: i32) {
-    if a > 0 && b > 0 {
-        println!("Both are positive");
-    } else if a > 0 || b > 0 {
-        println!("At least one is positive");
-    } else {
-        println!("Both are negative or zero");
+    // 10. RECURSIVE FUNCTION
+    println!("\n--- 10. Recursive Function ---");
+    let factorial = factorial(5);
+    println!("Factorial of 5: {}", factorial);
+
+    let fibonacci = fibonacci(6);
+    println!("Fibonacci of 6: {}", fibonacci);
+
+    // 11. FUNCTION WITH MUTABLE PARAMETERS
+    println!("\n--- 11. Function with Mutable Parameters ---");
+    let mut numbers = vec![3, 1, 4, 1, 5];
+    println!("Before sort: {:?}", numbers);
+    sort_vector(&mut numbers);
+    println!("After sort: {:?}", numbers);
+
+    // 12. FUNCTION WITH REFERENCES
+    println!("\n--- 12. Function with References ---");
+    let string = String::from("Hello");
+    print_string_length(&string);
+    println!("String still available: {}", string);
+
+    let value = 42;
+    print_value(&value);
+    println!("Value still available: {}", value);
+
+    // 13. FUNCTION WITH MUTABLE REFERENCES
+    println!("\n--- 13. Function with Mutable References ---");
+    let mut text = String::from("hello");
+    modify_string(&mut text);
+    println!("Modified string: {}", text);
+
+    // 14. FUNCTION TAKING OWNERSHIP
+    println!("\n--- 14. Function Taking Ownership ---");
+    let owned_string = String::from("ownership");
+    take_ownership(owned_string);
+
+    let owned_vec = vec![1, 2, 3];
+    take_ownership_vec(owned_vec);
+
+    // 15. GENERIC FUNCTIONS
+    println!("\n--- 15. Generic Functions ---");
+    let max_int = find_largest(&[10, 20, 5, 30]);
+    println!("Largest integer: {}", max_int);
+
+    let max_float = find_largest(&[1.5, 2.3, 0.8, 5.1]);
+    println!("Largest float: {}", max_float);
+
+    let max_char = find_largest(&['a', 'z', 'b', 'm']);
+    println!("Largest char: {}", max_char);
+
+    // 16. FUNCTION WITH TRAIT BOUNDS
+    println!("\n--- 16. Function with Trait Bounds ---");
+    println!("Sum of integers: {}", sum_all(&[1, 2, 3, 4, 5]));
+    println!("Sum of floats: {}", sum_all(&[1.1, 2.2, 3.3]));
+
+    // 17. HIGHER-ORDER FUNCTIONS
+    println!("\n--- 17. Higher-Order Functions ---");
+    let numbers = vec![1, 2, 3, 4, 5];
+    let doubled = apply_operation(&numbers, |x| x * 2);
+    println!("Doubled: {:?}", doubled);
+
+    let squared = apply_operation(&numbers, |x| x * x);
+    println!("Squared: {:?}", squared);
+
+    // 18. FUNCTION RETURNING FUNCTION
+    println!("\n--- 18. Function Returning Closure ---");
+    let adder = create_adder(5);
+    println!("5 + 3 = {}", adder(3));
+    println!("5 + 10 = {}", adder(10));
+
+    // 19. FUNCTION WITH DEFAULT BEHAVIOR
+    println!("\n--- 19. Function with Pattern Matching ---");
+    let result1 = process_number(5);
+    println!("Process 5: {}", result1);
+
+    let result2 = process_number(10);
+    println!("Process 10: {}", result2);
+
+    let result3 = process_number(15);
+    println!("Process 15: {}", result3);
+
+    // 20. FUNCTION WITH CONDITIONAL LOGIC
+    println!("\n--- 20. Function with Conditional Logic ---");
+    let age = 25;
+    check_age(age);
+
+    let age2 = 16;
+    check_age(age2);
+
+    // 21. FUNCTION WITH EARLY RETURN
+    println!("\n--- 21. Function with Early Return ---");
+    match validate_email("test@example.com") {
+        Ok(msg) => println!("{}", msg),
+        Err(e) => println!("Error: {}", e),
     }
-}
 
-fn logical_not(value: bool) {
-    if !value {
-        println!("Not true");
-    } else {
-        println!("Is true");
+    match validate_email("invalid") {
+        Ok(msg) => println!("{}", msg),
+        Err(e) => println!("Error: {}", e),
     }
-}
 
-fn nested_if(age: u32, has_license: bool) {
-    if age >= 18 {
-        if has_license {
-            println!("Can drive legally");
-        } else {
-            println!("Adult but no license");
-        }
-    } else {
-        println!("Too young to drive");
-    }
-}
-
-fn iflet_option(value: Option<i32>) {
-    if let Some(num) = value {
-        println!("Got value: {}", num);
-    } else {
-        println!("No value");
-    }
-}
-
-fn iflet_result(result: Result<String, String>) {
-    if let Ok(msg) = result {
-        println!("Success: {}", msg);
-    } else {
-        println!("Failed");
-    }
-}
-
-fn loop_basic() {
-    let mut counter = 0;
-    loop {
-        println!("Loop iteration: {}", counter);
-        counter += 1;
-        if counter >= 3 {
-            break;
-        }
-    }
-}
-
-fn loop_with_break() {
-    let mut counter = 0;
-    loop {
-        if counter == 5 {
-            println!("Breaking at {}", counter);
-            break;
-        }
-        println!("Counter: {}", counter);
-        counter += 1;
-    }
-}
-
-fn loop_with_continue() {
-    let mut counter = 0;
-    loop {
-        counter += 1;
-        if counter == 3 {
-            println!("Skipping 3");
-            continue;
-        }
-        println!("Loop counter: {}", counter);
-        if counter >= 5 {
-            break;
-        }
-    }
-}
-
-fn loop_return_value() -> i32 {
-    let mut counter = 0;
-    let result = loop {
-        counter += 1;
-        if counter == 5 {
-            break counter * 2;
-        }
-    };
-    result
-}
-
-fn nested_loops() {
-    for i in 1..=3 {
-        for j in 1..=3 {
-            println!("i: {}, j: {}", i, j);
-        }
-    }
-}
-
-fn while_loop() {
-    let mut num = 1;
-    while num <= 5 {
-        println!("While: {}", num);
-        num += 1;
-    }
-}
-
-fn while_condition() {
-    let mut value = 10;
-    while value > 0 {
-        if value % 2 == 0 {
-            println!("Even: {}", value);
-        }
-        value -= 1;
-    }
-}
-
-fn for_range() {
-    for i in 1..5 {
-        println!("For loop (1..5): {}", i);
-    }
-}
-
-fn for_range_inclusive() {
-    for i in 1..=5 {
-        println!("For loop (1..=5): {}", i);
-    }
-}
-
-fn for_reverse() {
-    for i in (1..=5).rev() {
-        println!("Reverse: {}", i);
-    }
-}
-
-fn for_array() {
-    let arr = [10, 20, 30, 40, 50];
-    for num in arr {
-        println!("Array element: {}", num);
-    }
-}
-
-fn for_vector() {
-    let vec = vec![1, 2, 3, 4, 5];
-    for (index, value) in vec.iter().enumerate() {
-        println!("Index: {}, Value: {}", index, value);
-    }
-}
-
-fn for_string() {
-    let text = "Rust";
-    for ch in text.chars() {
-        println!("Char: {}", ch);
-    }
-}
-
-fn match_tuple(tuple: (i32, i32)) {
-    match tuple {
-        (0, 0) => println!("Origin"),
-        (x, 0) => println!("On x-axis: {}", x),
-        (0, y) => println!("On y-axis: {}", y),
-        (x, y) => println!("Point: ({}, {})", x, y),
-    }
-}
-
-fn match_enum(value: Color) {
-    match value {
-        Color::Red => println!("It's red"),
-        Color::Green => println!("It's green"),
-        Color::Blue => println!("It's blue"),
-    }
-}
-
-fn match_guard(num: i32) {
-    match num {
-        n if n < 0 => println!("{} is negative", n),
-        n if n == 0 => println!("{} is zero", n),
-        n if n > 0 && n % 2 == 0 => println!("{} is positive even", n),
-        n if n > 0 && n % 2 != 0 => println!("{} is positive odd", n),
-        _ => println!("Something else"),
-    }
-}
-
-fn match_or_pattern(num: i32) {
-    match num {
-        1 | 2 | 3 => println!("One, two, or three"),
-        4 | 5 | 6 => println!("Four, five, or six"),
-        _ => println!("Other number"),
-    }
-}
-
-fn ternary_like() -> String {
-    let age = 20;
-    let status = if age >= 18 { "Adult" } else { "Minor" };
-    String::from(status)
-}
-
-fn match_option_and_unwrap(value: Option<i32>) -> i32 {
-    match value {
-        Some(num) => num,
-        None => 0,
-    }
-}
-
-// Enum for demonstration
-#[derive(Debug)]
-enum Color {
-    Red,
-    Green,
-    Blue,
-}
-
-// MAIN FUNCTION - ONLY FUNCTION CALLS
-
-pub fn functions_examples() {
-    println!("=== ALL KINDS OF CONTROL FLOW IN RUST ===\n");
-
-    // 1. IF STATEMENT
-
-    println!("--- 1. If Statement ---");
-    check_number(5);
-    check_number(-3);
-    check_number(0);
-
-    // 2. IF-ELSE-IF-ELSE
-
-    println!("\n--- 2. If-Else-If-Else ---");
-    check_age(25);
-    check_age(15);
-    check_age(8);
-
-    // 3. IF WITH RETURN VALUE
-
-    println!("\n--- 3. If with Return Value ---");
-    let score = 85;
-    let grade = get_grade(score);
-    println!("Score {} gets grade: {}", score, grade);
-
-    // 4. IF WITH EXPRESSION
-
-    println!("\n--- 4. If as Expression ---");
-    let number = 10;
-    let result = describe_value(number);
-    println!("Number {} is: {}", number, result);
-
-    // 5. MATCH STATEMENT
-
-    println!("\n--- 5. Match Statement ---");
-    match_number(0);
-    match_number(1);
-    match_number(5);
-
-    // 6. MATCH WITH STRING
-
-    println!("\n--- 6. Match with String ---");
-    match_color("red");
-    match_color("blue");
-    match_color("yellow");
-
-    // 7. MATCH WITH RANGE
-
-    println!("\n--- 7. Match with Range ---");
-    match_range(5);
-    match_range(15);
-    match_range(25);
-    match_range(100);
-
-    // 8. MATCH WITH OPTION
-
-    println!("\n--- 8. Match with Option ---");
-    let value: Option<i32> = Some(42);
-    check_option(value);
-    let empty: Option<i32> = None;
-    check_option(empty);
-
-    // 9. MATCH WITH RESULT
-
-    println!("\n--- 9. Match with Result ---");
-    let ok_result: Result<i32, String> = Ok(100);
-    process_result(ok_result);
-    let err_result: Result<i32, String> = Err(String::from("Something went wrong"));
-    process_result(err_result);
-
-    // 10. LOGICAL OPERATORS (&&, ||, !)
-
-    println!("\n--- 10. Logical Operators ---");
-    check_boolean(true);
-    check_boolean(false);
-
-    // 11. MULTIPLE CONDITIONS
-
-    println!("\n--- 11. Multiple Conditions (AND, OR) ---");
-    check_multiple_conditions(5, 10);
-    check_multiple_conditions(5, -3);
-    check_multiple_conditions(-2, -4);
-
-    // 12. LOGICAL NOT
-
-    println!("\n--- 12. Logical NOT ---");
-    logical_not(true);
-    logical_not(false);
-
-    // 13. NESTED IF
-
-    println!("\n--- 13. Nested If ---");
-    nested_if(25, true);
-    nested_if(25, false);
-    nested_if(16, true);
-
-    // 14. IF-LET (if let Some)
-
-    println!("\n--- 14. If-Let with Option ---");
-    let some_value = Some(99);
-    iflet_option(some_value);
-    iflet_option(None);
-
-    // 15. IF-LET WITH RESULT
-
-    println!("\n--- 15. If-Let with Result ---");
-    let success: Result<String, String> = Ok(String::from("Operation successful"));
-    iflet_result(success);
-    let failure: Result<String, String> = Err(String::from("Operation failed"));
-    iflet_result(failure);
-
-    // 16. INFINITE LOOP
-
-    println!("\n--- 16. Infinite Loop with Break ---");
-    loop_basic();
-
-    // 17. LOOP WITH BREAK
-
-    println!("\n--- 17. Loop with Break ---");
-    loop_with_break();
-
-    // 18. LOOP WITH CONTINUE
-
-    println!("\n--- 18. Loop with Continue ---");
-    loop_with_continue();
-
-    // 19. LOOP RETURNING VALUE
-
-    println!("\n--- 19. Loop Returning Value ---");
-    let loop_result = loop_return_value();
-    println!("Loop returned: {}", loop_result);
-
-    // 20. NESTED LOOPS
-
-    println!("\n--- 20. Nested Loops ---");
-    nested_loops();
-
-    // 21. WHILE LOOP
-
-    println!("\n--- 21. While Loop ---");
-    while_loop();
-
-    // 22. WHILE WITH CONDITION
-
-    println!("\n--- 22. While with Condition ---");
-    while_condition();
-
-    // 23. FOR LOOP (Range 1..5)
-
-    println!("\n--- 23. For Loop (Range 1..5) ---");
-    for_range();
-
-    // 24. FOR LOOP (Range 1..=5 Inclusive)
-
-    println!("\n--- 24. For Loop (Range 1..=5 Inclusive) ---");
-    for_range_inclusive();
-
-    // 25. FOR LOOP REVERSE
-
-    println!("\n--- 25. For Loop Reverse ---");
-    for_reverse();
-
-    // 26. FOR LOOP WITH ARRAY
-
-    println!("\n--- 26. For Loop with Array ---");
-    for_array();
-
-    // 27. FOR LOOP WITH VECTOR (enumerate)
-
-    println!("\n--- 27. For Loop with Vector (enumerate) ---");
-    for_vector();
-
-    // 28. FOR LOOP WITH STRING CHARS
-
-    println!("\n--- 28. For Loop with String Characters ---");
-    for_string();
-
-    // 29. MATCH WITH TUPLE DESTRUCTURING
-
-    println!("\n--- 29. Match with Tuple Destructuring ---");
-    match_tuple((0, 0));
-    match_tuple((5, 0));
-    match_tuple((0, 3));
-    match_tuple((2, 4));
-
-    // 30. MATCH WITH ENUM
-
-    println!("\n--- 30. Match with Enum ---");
-    match_enum(Color::Red);
-    match_enum(Color::Green);
-    match_enum(Color::Blue);
-
-    // 31. MATCH GUARD
-
-    println!("\n--- 31. Match Guard (if condition) ---");
-    match_guard(-5);
-    match_guard(0);
-    match_guard(4);
-    match_guard(7);
-
-    // 32. MATCH WITH OR PATTERN
-
-    println!("\n--- 32. Match with OR Pattern (|) ---");
-    match_or_pattern(1);
-    match_or_pattern(5);
-    match_or_pattern(10);
-
-    // 33. TERNARY-LIKE EXPRESSION
-
-    println!("\n--- 33. Ternary-Like Expression ---");
-    let status = ternary_like();
-    println!("Status: {}", status);
-
-    // 34. MATCH UNWRAP
-
-    println!("\n--- 34. Match to Unwrap Option ---");
-    let value1 = Some(42);
-    let unwrapped = match_option_and_unwrap(value1);
-    println!("Unwrapped value: {}", unwrapped);
-
-    let value2: Option<i32> = None;
-    let unwrapped2 = match_option_and_unwrap(value2);
-    println!("Unwrapped value: {}", unwrapped2);
-
-    // 35. GET DAY NAME (Another match example)
-
-    println!("\n--- 35. Match to Get Day Name ---");
-    let day_name = get_day_name(3);
-    println!("Day 3: {}", day_name);
-
-    println!("\n=== END OF CONTROL FLOW EXAMPLES ===");
+    // 22. VARIADIC-LIKE FUNCTION (using slice)
+    println!("\n--- 22. Function with Variable Arguments (slice) ---");
+    println!("Sum of [1,2,3]: {}", sum_slice(&[1, 2, 3]));
+    println!("Sum of [10,20,30,40]: {}", sum_slice(&[10, 20, 30, 40]));
+    println!("Sum of []: {}", sum_slice(&[]));
+
+    // 23. FUNCTION WITH LIFETIME PARAMETERS
+    println!("\n--- 23. Function with Lifetime Parameters ---");
+    let string1 = String::from("hello");
+    let string2 = String::from("world");
+    let result = longest(&string1, &string2);
+    println!("Longest string: {}", result);
+
+    // 24. PURE FUNCTION
+    println!("\n--- 24. Pure Function (no side effects) ---");
+    let a = 5;
+    let b = 10;
+    let pure_result = pure_add(a, b);
+    println!("Pure add: {} + {} = {}", a, b, pure_result);
+
+    // 25. FUNCTION WITH SIDE EFFECTS
+    println!("\n--- 25. Function with Side Effects ---");
+    print_with_side_effect(3);
+
+    println!("\n=== END OF FUNCTIONS EXAMPLES ===");
 }
