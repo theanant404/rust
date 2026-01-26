@@ -1,4 +1,4 @@
-mod gussing_game;
+mod guessing_game;
 
 fn main() {
     println!("================= GUESSING GAME =================");
