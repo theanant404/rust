@@ -1,3 +1,6 @@
+mod gussing_game;
+
 fn main() {
-    println!("Welcome to the Guessing Game! :)");
+    println!("================= GUESSING GAME =================");
+    guessing_game::game();
 }
