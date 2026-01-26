@@ -1,10 +1,11 @@
-mod data_types;
-mod functions;
-mod oprations;
-mod ownership;
-mod print_method;
-mod test;
-mod variables;
+// mod data_types;
+// mod functions;
+// mod oprations;
+// mod ownership;
+// mod print_method;
+mod referencing_dereferencing;
+// mod test;
+// mod variables;
 fn main() {
     print!("================= BASIC RUST PROGRAMMING =================\n");
     // print_method::type_of_print_function();
@@ -13,5 +14,6 @@ fn main() {
     // ownership::ownership_examples();
     // variables::variables_examples();
     // test::ownership_tests_1();
-    functions::function_examples();
+    // functions::function_examples();
+    referencing_dereferencing::referencing_dereferencing_examples();
 }
