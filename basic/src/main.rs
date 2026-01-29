@@ -7,7 +7,8 @@
 // mod test;
 // mod variables;
 // mod structs;
-mod enums;
+// mod enums;
+mod traits;
 fn main() {
     print!("================= BASIC RUST PROGRAMMING =================\n");
     // print_method::type_of_print_function();
@@ -19,5 +20,6 @@ fn main() {
     // functions::function_examples();
     // referencing_dereferencing::referencing_dereferencing_examples();
     // structs::structs_example();
-    enums::enums_example();
+    // enums::enums_example();
+    traits::traits_example();
 }
