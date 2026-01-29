@@ -3,9 +3,10 @@
 // mod oprations;
 // mod ownership;
 // mod print_method;
-mod referencing_dereferencing;
+// mod referencing_dereferencing;
 // mod test;
 // mod variables;
+mod structs;
 fn main() {
     print!("================= BASIC RUST PROGRAMMING =================\n");
     // print_method::type_of_print_function();
@@ -15,5 +16,6 @@ fn main() {
     // variables::variables_examples();
     // test::ownership_tests_1();
     // functions::function_examples();
-    referencing_dereferencing::referencing_dereferencing_examples();
+    // referencing_dereferencing::referencing_dereferencing_examples();
+    structs::structs_example();
 }
