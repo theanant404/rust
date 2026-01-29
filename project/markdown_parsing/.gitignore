@@ -1,0 +1,17 @@
+# Rust
+/target/
+**/*.rs.bk
+Cargo.lock
+# By default, Cargo will ignore target/ and Cargo.lock, but it's good to be explicit.
+# If you use other build tools or editors, add their files below:
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store
+
+# Backup files
+*~
+*.swp
+*.swo

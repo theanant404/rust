@@ -1,0 +1,488 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Markdown to HTML converted document"><title>Markdown Document</title><style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: #f5f5f5;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+        color: #2c3e50;
+        margin-top: 24px;
+        margin-bottom: 12px;
+        font-weight: 600;
+    }
+    
+    h1 {
+        border-bottom: 2px solid #3498db;
+        padding-bottom: 10px;
+        font-size: 2.5em;
+    }
+    
+    h2 {
+        border-bottom: 1px solid #3498db;
+        padding-bottom: 8px;
+        font-size: 2em;
+    }
+    
+    h3 {
+        font-size: 1.5em;
+    }
+    
+    h4, h5, h6 {
+        font-size: 1.2em;
+    }
+    
+    p {
+        margin: 12px 0;
+    }
+    
+    a {
+        color: #3498db;
+        text-decoration: none;
+    }
+    
+    a:hover {
+        text-decoration: underline;
+    }
+    
+    code {
+        background-color: #f0f0f0;
+        padding: 2px 6px;
+        border-radius: 3px;
+        font-family: 'Courier New', monospace;
+        font-size: 0.9em;
+    }
+    
+    pre {
+        background-color: #2c3e50;
+        color: #ecf0f1;
+        padding: 15px;
+        border-radius: 5px;
+        overflow-x: auto;
+        font-family: 'Courier New', monospace;
+        font-size: 0.95em;
+        line-height: 1.5;
+    }
+    
+    pre code {
+        background-color: transparent;
+        padding: 0;
+        color: #ecf0f1;
+    }
+    
+    blockquote {
+        border-left: 4px solid #3498db;
+        padding-left: 15px;
+        margin: 15px 0;
+        color: #666;
+        font-style: italic;
+    }
+    
+    ul, ol {
+        margin: 12px 0;
+        padding-left: 30px;
+    }
+    
+    li {
+        margin: 8px 0;
+    }
+    
+    table {
+        border-collapse: collapse;
+        width: 100%;
+        margin: 15px 0;
+    }
+    
+    table th {
+        background-color: #34495e;
+        color: white;
+        padding: 12px;
+        text-align: left;
+        font-weight: 600;
+    }
+    
+    table td {
+        border: 1px solid #bdc3c7;
+        padding: 10px;
+    }
+    
+    table tr:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+    
+    table tr:hover {
+        background-color: #ecf0f1;
+    }
+    
+    hr {
+        border: none;
+        height: 2px;
+        background-color: #bdc3c7;
+        margin: 30px 0;
+    }
+    
+    img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 5px;
+        margin: 15px 0;
+    }
+    
+    em, i {
+        font-style: italic;
+    }
+    
+    strong, b {
+        font-weight: 600;
+        color: #2c3e50;
+    }
+    
+    del, s {
+        text-decoration: line-through;
+        color: #999;
+    }
+    </style></head><body><h1>Markdown to HTML Parser</h1>
+<p>A Rust-based markdown parser that converts markdown syntax into clean, semantic HTML.</p>
+<h2>Project Overview</h2>
+<p>This project implements a robust markdown parser capable of handling various markdown syntax elements and converting them into properly formatted HTML. Built with Rust for performance and safety.</p>
+<h3>Features</h3>
+<ul>
+<li><strong>Headers</strong>: Support for H1 through H6</li>
+<li><strong>Text Formatting</strong>: Bold, italic, strikethrough, and inline code</li>
+<li><strong>Lists</strong>: Ordered and unordered lists with nesting</li>
+<li><strong>Links and Images</strong>: Full support for hyperlinks and embedded images</li>
+<li><strong>Code Blocks</strong>: Syntax-highlighted code blocks with language specification</li>
+<li><strong>Blockquotes</strong>: Multi-level quote support</li>
+<li><strong>Tables</strong>: Full table rendering with alignment</li>
+<li><strong>Horizontal Rules</strong>: Section dividers</li>
+<li><strong>Escape Characters</strong>: Handle special markdown characters</li>
+</ul>
+<h2>Installation</h2>
+<pre><code class="language-bash"># Clone the repository
+git clone https://github.com/theannat404/rust.git
+
+# Navigate to project directory
+cd project/markdown_parsing
+
+# Build the project
+cargo build --release
+
+# Run the parser
+cargo run -- input.md output.html
+</code></pre>
+<h2>Usage</h2>
+<h3>Basic Example</h3>
+<pre><code class="language-rust">use markdown_parser::Parser;
+
+fn main() {
+    let markdown = "# Hello, World!\n\nThis is **bold** text.";
+    let parser = Parser::new();
+    let html = parser.parse(markdown);
+    println!("{}", html);
+}
+</code></pre>
+<h3>Command Line Interface</h3>
+<pre><code class="language-bash"># Parse a markdown file
+cargo run -- --input sample.md --output output.html
+
+# Parse with custom options
+cargo run -- --input sample.md --output output.html --css styles.css
+
+# Parse from stdin
+echo "# Hello" | cargo run -- --stdin
+</code></pre>
+<h2>Running the Project</h2>
+<h3>Build the Project</h3>
+<pre><code class="language-bash"># Development build
+cargo build
+
+# Release build (optimized)
+cargo build --release
+
+# Clean build artifacts
+cargo clean
+</code></pre>
+<h3>Run the Parser</h3>
+<pre><code class="language-bash"># Basic usage - converts to output.html
+cargo run -- --input sample.md
+
+# Specify custom output file
+cargo run -- --input sample.md --output myfile.html
+
+# Use short flags
+cargo run -- -i sample.md -o myfile.html
+
+# Run without CSS styling
+cargo run -- --input sample.md --output output.html --style false
+
+# Release build execution
+cargo run --release -- --input sample.md --output output.html
+</code></pre>
+<h3>Practical Examples</h3>
+<pre><code class="language-bash"># Convert README.md to HTML
+cargo run -- --input README.md --output readme.html
+
+# Convert multiple files
+cargo run -- --input docs/guide.md --output docs/guide.html
+cargo run -- --input docs/api.md --output docs/api.html
+
+# Create a styled documentation website
+cargo run -- --input documentation.md --output index.html
+
+# Quick conversion with short flags
+cargo run -- -i input.md -o output.html
+</code></pre>
+<h3>Development Commands</h3>
+<pre><code class="language-bash"># Run tests
+cargo test
+
+# Run tests with output
+cargo test -- --nocapture
+
+# Check code without building
+cargo check
+
+# Format code
+cargo fmt
+
+# Lint code
+cargo clippy
+
+# Build documentation
+cargo doc --open
+
+# Run in release mode for better performance
+cargo run --release -- --input sample.md --output output.html
+</code></pre>
+<h3>Help and Version</h3>
+<pre><code class="language-bash"># Show help message
+cargo run -- --help
+
+# Show available options
+cargo run -- -h
+</code></pre>
+<h2>Markdown Syntax Examples</h2>
+<h3>Headers</h3>
+<pre><code class="language-markdown"># H1 Header
+## H2 Header
+### H3 Header
+#### H4 Header
+##### H5 Header
+###### H6 Header
+</code></pre>
+<h3>Text Formatting</h3>
+<p><strong>Bold text</strong> using <code>**bold**</code> or <code>__bold__</code></p>
+<p><em>Italic text</em> using <code>*italic*</code> or <code>_italic_</code></p>
+<p><em><strong>Bold and italic</strong></em> using <code>***text***</code></p>
+<p><del>Strikethrough</del> using <code>~~strikethrough~~</code></p>
+<p><code>Inline code</code> using backticks</p>
+<h3>Lists</h3>
+<h4>Unordered Lists</h4>
+<ul>
+<li>Item 1</li>
+<li>Item 2
+<ul>
+<li>Nested item 2.1</li>
+<li>Nested item 2.2</li>
+</ul>
+</li>
+<li>Item 3</li>
+</ul>
+<h4>Ordered Lists</h4>
+<ol>
+<li>First item</li>
+<li>Second item
+<ol>
+<li>Nested item 2.1</li>
+<li>Nested item 2.2</li>
+</ol>
+</li>
+<li>Third item</li>
+</ol>
+<h3>Links and Images</h3>
+<p><a href="https://openai.com">OpenAI</a> - Link syntax: <code>[text](url)</code></p>
+<p><img src="https://via.placeholder.com/150" alt="Alt text" /> - Image syntax: <code>![alt](url)</code></p>
+<h3>Code Blocks</h3>
+<pre><code class="language-rust">fn main() {
+    println!("Hello, world!");
+    let x = 42;
+    let y = x * 2;
+}
+</code></pre>
+<pre><code class="language-python">def greet(name):
+    print(f"Hello, {name}!")
+    
+greet("World")
+</code></pre>
+<pre><code class="language-javascript">function add(a, b) {
+    return a + b;
+}
+
+console.log(add(2, 3));
+</code></pre>
+<h3>Blockquotes</h3>
+<blockquote>
+<p>This is a blockquote.
+It can span multiple lines.</p>
+<blockquote>
+<p>Nested blockquotes are also supported.</p>
+</blockquote>
+</blockquote>
+<h3>Tables</h3>
+<table><thead><tr><th>Feature</th><th>Status</th><th>Priority</th></tr></thead><tbody>
+<tr><td>Headers</td><td>✅ Complete</td><td>High</td></tr>
+<tr><td>Lists</td><td>✅ Complete</td><td>High</td></tr>
+<tr><td>Tables</td><td>🔄 In Progress</td><td>Medium</td></tr>
+<tr><td>Images</td><td>✅ Complete</td><td>Medium</td></tr>
+<tr><td>Code Blocks</td><td>✅ Complete</td><td>High</td></tr>
+</tbody></table>
+<h3>Horizontal Rules</h3>
+<p>You can create horizontal rules using:</p>
+<hr />
+<p>Three or more hyphens, asterisks, or underscores.</p>
+<hr />
+<h2>Architecture</h2>
+<h3>Core Components</h3>
+<ol>
+<li><strong>Lexer</strong>: Tokenizes markdown input into meaningful tokens</li>
+<li><strong>Parser</strong>: Converts tokens into an Abstract Syntax Tree (AST)</li>
+<li><strong>Renderer</strong>: Transforms AST into HTML output</li>
+<li><strong>Extensions</strong>: Pluggable system for custom markdown extensions</li>
+</ol>
+<h3>Design Patterns</h3>
+<ul>
+<li><strong>Strategy Pattern</strong>: Different rendering strategies for various output formats</li>
+<li><strong>Visitor Pattern</strong>: AST traversal and transformation</li>
+<li><strong>Builder Pattern</strong>: Constructing complex HTML structures</li>
+</ul>
+<h2>API Reference</h2>
+<h3>Parser Class</h3>
+<pre><code class="language-rust">pub struct Parser {
+    options: ParserOptions,
+}
+
+impl Parser {
+    pub fn new() -&gt; Self { /* ... */ }
+    
+    pub fn with_options(options: ParserOptions) -&gt; Self { /* ... */ }
+    
+    pub fn parse(&amp;self, markdown: &amp;str) -&gt; String { /* ... */ }
+    
+    pub fn parse_to_ast(&amp;self, markdown: &amp;str) -&gt; Node { /* ... */ }
+}
+</code></pre>
+<h3>Configuration Options</h3>
+<pre><code class="language-rust">pub struct ParserOptions {
+    pub strict_mode: bool,
+    pub github_flavored: bool,
+    pub syntax_highlighting: bool,
+    pub sanitize_html: bool,
+    pub smart_punctuation: bool,
+}
+</code></pre>
+<h2>Testing</h2>
+<pre><code class="language-bash"># Run all tests
+cargo test
+
+# Run with output
+cargo test -- --nocapture
+
+# Run specific test
+cargo test test_headers
+
+# Run benchmarks
+cargo bench
+</code></pre>
+<h3>Test Coverage</h3>
+<ul>
+<li>✅ Headers (H1-H6)</li>
+<li>✅ Text formatting (bold, italic, code)</li>
+<li>✅ Lists (ordered and unordered)</li>
+<li>✅ Links and images</li>
+<li>✅ Code blocks with syntax highlighting</li>
+<li>✅ Blockquotes</li>
+<li>✅ Tables</li>
+<li>✅ Edge cases and error handling</li>
+</ul>
+<h2>Performance</h2>
+<p>Benchmarks on M1 MacBook Pro:</p>
+<ul>
+<li>Small file (10 KB): ~0.5ms</li>
+<li>Medium file (100 KB): ~4ms</li>
+<li>Large file (1 MB): ~45ms</li>
+</ul>
+<p>Memory usage: O(n) where n is input size</p>
+<h2>Roadmap</h2>
+<h3>Version 1.0 (Current)</h3>
+<ul>
+<li><input disabled="" type="checkbox" checked=""/>
+Basic markdown syntax</li>
+<li><input disabled="" type="checkbox" checked=""/>
+Code syntax highlighting</li>
+<li><input disabled="" type="checkbox" checked=""/>
+Table support</li>
+<li><input disabled="" type="checkbox" checked=""/>
+CLI interface</li>
+</ul>
+<h3>Version 1.1 (Planned)</h3>
+<ul>
+<li><input disabled="" type="checkbox"/>
+GitHub Flavored Markdown (GFM)</li>
+<li><input disabled="" type="checkbox"/>
+Task lists</li>
+<li><input disabled="" type="checkbox"/>
+Emoji support</li>
+<li><input disabled="" type="checkbox"/>
+Math equations (LaTeX)</li>
+<li><input disabled="" type="checkbox"/>
+Footnotes</li>
+</ul>
+<h3>Version 2.0 (Future)</h3>
+<ul>
+<li><input disabled="" type="checkbox"/>
+Plugin system</li>
+<li><input disabled="" type="checkbox"/>
+Custom renderers</li>
+<li><input disabled="" type="checkbox"/>
+Live preview mode</li>
+<li><input disabled="" type="checkbox"/>
+WebAssembly build</li>
+</ul>
+<h2>Contributing</h2>
+<p>Contributions are welcome! Please follow these steps:</p>
+<ol>
+<li>Fork the repository</li>
+<li>Create a feature branch (<code>git checkout -b feature/amazing-feature</code>)</li>
+<li>Commit your changes (<code>git commit -m 'Add amazing feature'</code>)</li>
+<li>Push to the branch (<code>git push origin feature/amazing-feature</code>)</li>
+<li>Open a Pull Request</li>
+</ol>
+<h3>Coding Standards</h3>
+<ul>
+<li>Follow Rust idioms and best practices</li>
+<li>Add tests for new features</li>
+<li>Update documentation</li>
+<li>Run <code>cargo fmt</code> and <code>cargo clippy</code> before committing</li>
+</ul>
+<h2>License</h2>
+<p>This project is licensed under the MIT License - see the <a href="LICENSE">LICENSE</a> file for details.</p>
+<h2>Acknowledgments</h2>
+<ul>
+<li>Inspired by <a href="https://commonmark.org/">CommonMark</a> specification</li>
+<li>Built with <a href="https://www.rust-lang.org/">Rust</a></li>
+<li>Syntax highlighting powered by <a href="https://github.com/trishume/syntect">syntect</a></li>
+</ul>
+<h2>Contact</h2>
+<ul>
+<li><strong>Author</strong>: Anant Kumar</li>
+<li><strong>Email</strong>: your.email@example.com</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/theannat404">@theanant404</a></li>
+<li><strong>Issues</strong>: <a href="https://github.com/theanant404/markdown-parser/issues">Report bugs or request features</a></li>
+</ul>
+<hr />
+<p><strong>Made with ❤️ and Rust</strong></p>
+</body></html>
